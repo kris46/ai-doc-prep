@@ -1,0 +1,135 @@
+:root {
+  /* ---- Surfaces ---- */
+  --canvas: #f3f1fb;
+  --surface: #ffffff;
+  --surface-muted: #f8f7fd;
+  --border: #e6e2f5;
+  --border-strong: #d6d0ec;
+  --shadow: rgba(76, 29, 149, 0.08);
+  --shadow-strong: rgba(76, 29, 149, 0.14);
+
+  /* ---- Text ---- */
+  --ink: #1e1b2e;
+  --ink-soft: #5b5675;
+  --ink-faint: #8d87a6;
+
+  /* ---- Brand (violet -> indigo) ---- */
+  --brand: #7c3aed;
+  --brand-2: #4f46e5;
+  --brand-ink: #4c1d95;
+  --brand-soft: #f1edfc;
+  --brand-soft-border: #ddd3f7;
+  --brand-gradient: linear-gradient(135deg, var(--brand), var(--brand-2));
+
+  /* ---- Status / icon-badge palette ---- */
+  --green: #16a34a;
+  --green-soft: #e7f7ec;
+  --amber: #d97706;
+  --amber-soft: #fef3df;
+  --blue: #2563eb;
+  --blue-soft: #e6efff;
+  --indigo: #4f46e5;
+  --indigo-soft: #ebe9fd;
+  --red: #dc2626;
+  --red-soft: #fde9e9;
+  --teal: #0d9488;
+  --teal-soft: #e2f6f4;
+
+  /* ---- Type ---- */
+  --font-sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+}
+
+[data-theme='dark'] {
+  --canvas: #14121f;
+  --surface: #1c1930;
+  --surface-muted: #221f3a;
+  --border: #322c52;
+  --border-strong: #433a6b;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --shadow-strong: rgba(0, 0, 0, 0.5);
+
+  --ink: #f1eefc;
+  --ink-soft: #b4adcf;
+  --ink-faint: #837bab;
+
+  --brand-soft: #2a2347;
+  --brand-soft-border: #423a6b;
+
+  --green-soft: #16331f;
+  --amber-soft: #3a2a0d;
+  --blue-soft: #16233f;
+  --indigo-soft: #25214a;
+  --red-soft: #3a1d1d;
+  --teal-soft: #102f2c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--brand);
+}
+
+::selection {
+  background: var(--brand-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
